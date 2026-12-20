@@ -1,0 +1,101 @@
+
+-- SPY THE GERMAN
+-- Christmas R15 Animation Hub
+-- Made by Hans | WHOIAMKILLER7
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpyTheGermanHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function make(class, parent, props)
+    local obj = Instance.new(class)
+    for k, v in pairs(props) do
+        obj[k] = v
+    end
+    obj.Parent = parent
+    return obj
+end
+
+-- Main window
+local main = make("Frame", gui, {
+    Size = UDim2.fromOffset(320, 350),
+    Position = UDim2.new(0.5, -160, 0.5, -175),
+    BackgroundColor3 = Color3.fromRGB(20, 25, 38),
+    Active = true,
+    Draggable = true
+})
+
+make("UICorner", main, {
+    CornerRadius = UDim.new(0, 14)
+})
+
+make("TextLabel", main, {
+    Size = UDim2.new(1, 0, 0, 55),
+    BackgroundTransparency = 1,
+    Text = "🎄 SPY THE GERMAN 🎄",
+    TextColor3 = Color3.fromRGB(255, 220, 150),
+    TextSize = 19,
+    Font = Enum.Font.GothamBold
+})
+
+make("TextLabel", main, {
+    Position = UDim2.fromOffset(0, 48),
+    Size = UDim2.new(1, 0, 0, 25),
+    BackgroundTransparency = 1,
+    Text = "R15 CHRISTMAS ANIMATION HUB",
+    TextColor3 = Color3.fromRGB(150, 210, 255),
+    TextSize = 11
+})
+
+local function button(name, y, callback)
+    local b = make("TextButton", main, {
+        Position = UDim2.fromOffset(15, y),
+        Size = UDim2.new(1, -30, 0, 43),
+        BackgroundColor3 = Color3.fromRGB(48, 65, 85),
+        Text = name,
+        TextColor3 = Color3.new(1, 1, 1),
+        TextSize = 13,
+        Font = Enum.Font.GothamBold
+    })
+
+    make("UICorner", b, {
+        CornerRadius = UDim.new(0, 9)
+    })
+
+    b.MouseButton1Click:Connect(callback)
+end
+
+button("Spy the German", 90, function()
+    print("Spy the German selected")
+end)
+
+button("Cyber Fis-Fis Official Glitch", 145, function()
+    print("Cyber Glitch selected")
+end)
+
+button("Laggy Glitched Error", 200, function()
+    print("Laggy Glitched Error selected")
+end)
+
+button("STOP ANIMATION", 270, function()
+    print("Animations stopped")
+end)
+
+-- Main GUI close button
+local close = make("TextButton", main, {
+    Position = UDim2.new(1, -35, 0, 8),
+    Size = UDim2.fromOffset(27, 27),
+    Text = "X",
+    BackgroundColor3 = Color3.fromRGB(160, 45, 55),
+    TextColor3 = Color3.new(1, 1, 1)
+})
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+print("Spy The German Hub loaded!")

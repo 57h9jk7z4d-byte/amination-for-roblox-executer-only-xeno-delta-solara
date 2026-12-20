@@ -20,10 +20,9 @@ local function make(class, parent, props)
     return obj
 end
 
--- Main window
 local main = make("Frame", gui, {
-    Size = UDim2.fromOffset(320, 350),
-    Position = UDim2.new(0.5, -160, 0.5, -175),
+    Size = UDim2.fromOffset(320, 405),
+    Position = UDim2.new(0.5, -160, 0.5, -202),
     BackgroundColor3 = Color3.fromRGB(20, 25, 38),
     Active = true,
     Draggable = true
@@ -81,11 +80,14 @@ button("Laggy Glitched Error", 200, function()
     print("Laggy Glitched Error selected")
 end)
 
-button("STOP ANIMATION", 270, function()
+button("⚡ WALLY WEST REANIMATE", 255, function()
+    print("Wally West selected - integration pending")
+end)
+
+button("STOP ANIMATION", 310, function()
     print("Animations stopped")
 end)
 
--- Main GUI close button
 local close = make("TextButton", main, {
     Position = UDim2.new(1, -35, 0, 8),
     Size = UDim2.fromOffset(27, 27),
